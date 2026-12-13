@@ -42,6 +42,8 @@ DEBUG = get_env_bool('DEBUG', False)
 
 ALLOWED_HOSTS = get_env_list('ALLOWED_HOSTS', 'localhost,127.0.0.1')
 
+LOGIN_REDIRECT_URL = '/users/me/'
+
 
 # Application definition
 
@@ -279,3 +281,6 @@ CLOUDINARY_STORAGE = {
 DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
 
 DEFAULT_AVATAR = 'https://res.cloudinary.com/v8wihhm4/image/upload/v1/default'
+
+SOCIALACCOUNT_ADAPTER = "users.adapters.RandomUsernameSocialAccountAdapter"
+SOCIALACCOUNT_AUTO_SIGNUP = True
