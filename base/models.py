@@ -70,6 +70,7 @@ class GameSession(models.Model):
 
 class QuizPlan(models.Model): 
     game_session = models.OneToOneField(GameSession, on_delete=models.CASCADE, related_name='quiz_plan')
+    order = models.CharField(max_length=4, default='desc')
 
 class Semester(models.Model): 
     name = models.CharField(max_length=40)

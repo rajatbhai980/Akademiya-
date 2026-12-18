@@ -52,7 +52,7 @@ class StartGame(APIView):
             return Response({'error': 'Order must be "asc" or "desc"'}, status=status.HTTP_400_BAD_REQUEST)
 
         session = GameSession.objects.create(user=request.user if request.user.is_authenticated else None, mode=mode)
-        quiz_plan = QuizPlan.objects.create(game_session=session)
+        quiz_plan = QuizPlan.objects.create(game_session=session, order=order)
 
         order_by = '-year' if order == 'desc' else 'year'
 
@@ -213,7 +213,8 @@ def submit_answer(request):
 def view_question_pages(request, game_session_id): 
     game_session = GameSession.objects.get(id=game_session_id)
     quiz_plan = game_session.quiz_plan 
-    question_pages = quiz_plan.pages.all()
+    order_by = 'year' if quiz_plan.order == 'asc' else '-year'
+    question_pages = quiz_plan.pages.order_by(order_by, 'id')
     qp_serializers = QuestionPageSerializer(question_pages, many=True)
 
     return Response(qp_serializers.data, status=status.HTTP_200_OK)
