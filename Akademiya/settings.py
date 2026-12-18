@@ -265,8 +265,9 @@ else:
             }
         }
     }
-    # Optional: This is to ensure Django sessions are stored in Redis
-    SESSION_ENGINE = 'django.contrib.sessions.backends.cache'
+    # Use Redis for fast session lookups, with the database as a durable
+    # fallback if Redis restarts, evicts entries, or is temporarily unavailable.
+    SESSION_ENGINE = 'django.contrib.sessions.backends.cached_db'
 
 SESSION_CACHE_ALIAS = 'default'
 
