@@ -61,8 +61,8 @@ SERVER_EMAIL=support@yourwebsite.com
 google_client_id=your_google_client_id
 google_secret=your_google_secret
 
-CORS_ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
-CSRF_TRUSTED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
+CORS_ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173,http://127.0.0.1:5173
+CSRF_TRUSTED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173,http://127.0.0.1:5173
 SESSION_COOKIE_SECURE=False
 CSRF_COOKIE_SECURE=False
 ```
@@ -134,7 +134,9 @@ You must provide:
 - `google_client_id`
 - `google_secret`
 
-Set these values in your `.env` file and configure a Google Cloud OAuth application with the correct redirect URI.
+Set these values in your backend `.env` file. In `Akademiyaf/.env`, set `VITE_GOOGLE_CLIENT_ID` to the same Google web client ID. Add the frontend origin (for example, `http://localhost:5173`) to the OAuth application's authorized JavaScript origins. Keep `google_secret` in the backend only.
+
+The frontend submits Google's ID token to `/users/_allauth/browser/v1/auth/provider/token`. django-allauth validates the token and establishes the Django session used by the rest of the API.
 
 ## Environment Variables Summary
 

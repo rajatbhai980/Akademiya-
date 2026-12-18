@@ -14,7 +14,7 @@
 
 ### Authentication model
 - The app uses Django session authentication.
-- Login is handled by OTP flow and maintains a browser cookie session.
+- Login is handled by OTP or Google sign-in and maintains a browser cookie session.
 - `GET /users/me/` checks current session state.
 - `POST /users/logout/` clears the session.
 
@@ -119,12 +119,23 @@
 - Notes:
   - Send `credentials: include` and `X-CSRFToken` when calling from the frontend.
 
-### Allauth routes
-- `GET/POST /users/accounts/...`
-- Description: Standard Django Allauth authentication and account management endpoints.
+### POST /users/_allauth/browser/v1/auth/provider/token
+- Description: Validate a Google ID token and log in or sign up the user through django-allauth.
+- Request Body:
+  ```json
+  {
+    "provider": "google",
+    "process": "login",
+    "token": {
+      "client_id": "<Google web client ID>",
+      "id_token": "<Google ID token>"
+    }
+  }
+  ```
 - Notes:
-  - These are available for additional auth methods beyond OTP.
-  - The frontend may use them for email/password, social login, or account management as needed.
+  - Send the browser session cookie and `X-CSRFToken` header.
+  - On success, django-allauth establishes the Django session cookie. Call `GET /users/me/` to receive the app's standard user response.
+  - A new Google user is created as a `Scholar`; a verified Google email matching an OTP account signs into and connects that existing account.
 
 ## Authenticated request behavior
 - `401 Unauthorized`: returned when the request is not authenticated.
@@ -539,4 +550,4 @@
 ## Notes
 - Authentication is required for profile update, store subscription purchase, performance update, and admin tool endpoints.
 - Admin endpoints require admin user privileges.
-- The project includes Django Allauth under `/users/accounts/` for standard account flows.
+- Google sign-in is available through the django-allauth headless endpoint at `/users/_allauth/browser/v1/auth/provider/token`.
