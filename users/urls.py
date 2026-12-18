@@ -8,5 +8,5 @@ urlpatterns = [
     path('otp_verification/', otp_verification, name='otp_verification'),
     path('me/', me, name='me'),
     path('logout/', logout_view, name='logout'),
-    path('accounts/', include('allauth.urls')),
+    path("_allauth/", include("allauth.headless.urls")),
 ]
