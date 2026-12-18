@@ -1,7 +1,13 @@
 from base.models import *  
+from base.avatar import get_photo_url
 from rest_framework import serializers
 
 class ViewProfileSerializer(serializers.ModelSerializer): 
+    photo = serializers.SerializerMethodField()
+
+    def get_photo(self, obj):
+        return get_photo_url(obj.photo)
+
     class Meta: 
         model = Scholar
         exclude = ['email', 'password', 'is_active', 'groups', 'user_permissions']
@@ -17,8 +23,11 @@ class ScholarSerializer(serializers.Serializer):
     username = serializers.CharField()
 
 class SearchProfileSerializer(serializers.ModelSerializer):
-    photo = serializers.ImageField(use_url=True)
+    photo = serializers.SerializerMethodField()
     level = serializers.IntegerField(source='performance.level', read_only=True)
+
+    def get_photo(self, obj):
+        return get_photo_url(obj.photo)
 
     class Meta:
         model = Scholar
