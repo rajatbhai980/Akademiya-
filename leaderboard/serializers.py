@@ -8,4 +8,4 @@ class ScholarPerformanceSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Scholar
-        fields = ['id', 'photo', 'username', 'level']
+        fields = ['id', 'photo', 'username', 'level', 'is_staff']

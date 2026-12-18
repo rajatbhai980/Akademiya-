@@ -4,7 +4,7 @@ from rest_framework import serializers
 class ViewProfileSerializer(serializers.ModelSerializer): 
     class Meta: 
         model = Scholar
-        exclude = ['email', 'password', 'is_staff', 'is_active', 'groups', 'user_permissions']
+        exclude = ['email', 'password', 'is_active', 'groups', 'user_permissions']
 
 class ViewPerformanceSerializer(serializers.ModelSerializer): 
     correct_ratio = models.DecimalField()
@@ -18,9 +18,11 @@ class ScholarSerializer(serializers.Serializer):
 
 class SearchProfileSerializer(serializers.ModelSerializer):
     photo = serializers.ImageField(use_url=True)
+    level = serializers.IntegerField(source='performance.level', read_only=True)
+
     class Meta:
         model = Scholar
-        fields = ['id', 'username', 'photo', 'semester', 'subscribed']
+        fields = ['id', 'username', 'photo', 'semester', 'subscribed', 'is_staff', 'level']
 
 class FullProfileSerializer(serializers.Serializer): 
     profile_info = ViewProfileSerializer()
