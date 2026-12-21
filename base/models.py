@@ -61,7 +61,7 @@ class Performance(models.Model):
         return 0 
 
 class GameSession(models.Model):
-    user = models.OneToOneField(Scholar, null=True, blank=True, on_delete=models.CASCADE, related_name='game_session')
+    user = models.ForeignKey(Scholar, null=True, blank=True, on_delete=models.CASCADE, related_name='game_session')
     mode = models.CharField(max_length=50)
     current_index = models.IntegerField(default=0)
     correct_answers = models.IntegerField(default=0)

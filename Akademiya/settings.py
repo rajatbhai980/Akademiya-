@@ -286,7 +286,7 @@ DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
 
 DEFAULT_AVATAR = 'https://res.cloudinary.com/v8wihhm4/image/upload/v1/default'
 
-SOCIALACCOUNT_ADAPTER = "users.adapters.RandomUsernameSocialAccountAdapter"
+SOCIALACCOUNT_ADAPTER = "users.adapters.GoogleUsernameSocialAccountAdapter"
 SOCIALACCOUNT_AUTO_SIGNUP = True
 
 HEADLESS_ONLY = True
