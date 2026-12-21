@@ -51,6 +51,10 @@ class StartGame(APIView):
         if order not in ['asc', 'desc']:
             return Response({'error': 'Order must be "asc" or "desc"'}, status=status.HTTP_400_BAD_REQUEST)
 
+        
+        if request.user.is_authenticated:
+            GameSession.objects.filter(user=request.user).delete()
+
         session = GameSession.objects.create(user=request.user if request.user.is_authenticated else None, mode=mode)
         quiz_plan = QuizPlan.objects.create(game_session=session, order=order)
 

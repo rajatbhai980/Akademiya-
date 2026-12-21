@@ -131,6 +131,26 @@ class StartGameTestCase(GameViewsTestCase):
         self.assertEqual(plan.pages.count(), 1)
         self.assertEqual(plan.pages.first().subject, self.subject1)
 
+    def test_start_game_replaces_existing_authenticated_session(self):
+        scholar = Scholar.objects.create_user(email='session-owner@example.com', username='thanos', password='testpass')
+        self.client.force_authenticate(user=scholar)
+        old_session = GameSession.objects.create(user=scholar, mode='select')
+        old_plan = QuizPlan.objects.create(game_session=old_session)
+        old_plan.pages.add(self.subject1.pages.first())
+
+        response = self.client.post(reverse('start_game'), {
+            'mode': 'select',
+            'subject': {'id': self.subject2.id, 'pages': 1},
+            'order': 'asc',
+        }, format='json')
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        sessions = GameSession.objects.filter(user=scholar)
+        self.assertEqual(sessions.count(), 1)
+        self.assertNotEqual(sessions.get().id, old_session.id)
+        self.assertFalse(QuizPlan.objects.filter(id=old_plan.id).exists())
+        self.assertEqual(sessions.get().quiz_plan.pages.count(), 1)
+        self.assertEqual(sessions.get().quiz_plan.pages.first().subject, self.subject2)
     def test_start_game_custom(self):
         url = reverse('start_game')
         data = {
