@@ -215,7 +215,7 @@
   - `200 OK` on success
   - `404 Not Found` if the scholar does not exist
 
-### PUT /profiles/update/
+### PATCH /profiles/update/
 - Description: Update the authenticated scholar's profile.
 - Authentication: Required
 - Request Body (partial updates allowed):

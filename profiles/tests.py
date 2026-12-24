@@ -71,7 +71,7 @@ class UpdateProfileTest(APITestCase):
             'semester': 6,
             'bio': 'Updated bio',
         }
-        response = self.client.put(url, data, format='json')
+        response = self.client.patch(url, data, format='json')
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 
         self.scholar.refresh_from_db()
@@ -82,7 +82,7 @@ class UpdateProfileTest(APITestCase):
     def test_partial_update(self):
         url = reverse('update_profile')
         data = {'bio': 'Only updating bio'}
-        response = self.client.put(url, data, format='json')
+        response = self.client.patch(url, data, format='json')
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 
         self.scholar.refresh_from_db()
@@ -92,5 +92,5 @@ class UpdateProfileTest(APITestCase):
     def test_invalid_data(self):
         url = reverse('update_profile')
         data = {'semester': 15}  # Invalid semester > 8
-        response = self.client.put(url, data, format='json')
+        response = self.client.patch(url, data, format='json')
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)

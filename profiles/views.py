@@ -48,7 +48,7 @@ class UpdateProfile(APIView):
 
     All fields are optional. Only provided fields will be updated.
     """
-    def put(self, request):
+    def patch(self, request):
         scholar = Scholar.objects.get(pk=request.user.pk)
 
         serializer = UpdateProfileSerializer(scholar, data=request.data, partial=True)
